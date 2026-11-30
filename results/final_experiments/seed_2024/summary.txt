@@ -1,0 +1,22 @@
+   group             model     n  accuracy  macro_f1  f1_human  f1_machine  fp  fn  roc_auc
+     all               SVM 11682    0.8857    0.8800    0.8537      0.9062 717 618   0.9506
+     all           RoBERTa 11682    0.9110    0.9049    0.8810      0.9289 763 277   0.9681
+     all      Equal Fusion 11682    0.9228    0.9183    0.8991      0.9375 596 306   0.9741
+     all          SVM Veto 11682    0.9198    0.9155    0.8964      0.9346 561 376   0.9716
+     all          Stacking 11682    0.9221    0.9175    0.8981      0.9370 605 305   0.9739
+     all Weighted Stacking 11682    0.9225    0.9180    0.8987      0.9373 599 306   0.9739
+academic               SVM 10939    0.8894    0.8840    0.8589      0.9090 669 541   0.9534
+academic           RoBERTa 10939    0.9116    0.9059    0.8829      0.9290 708 259   0.9698
+academic      Equal Fusion 10939    0.9247    0.9205    0.9023      0.9387 549 275   0.9755
+academic          SVM Veto 10939    0.9217    0.9178    0.8996      0.9359 516 340   0.9735
+academic          Stacking 10939    0.9240    0.9198    0.9013      0.9382 557 274   0.9752
+academic Weighted Stacking 10939    0.9245    0.9203    0.9020      0.9386 551 275   0.9752
+    news               SVM   743    0.8318    0.8195    0.7723      0.8666  48  77   0.9064
+    news           RoBERTa   743    0.9017    0.8880    0.8489      0.9272  55  18   0.9384
+    news      Equal Fusion   743    0.8950    0.8829    0.8452      0.9206  47  31   0.9496
+    news          SVM Veto   743    0.8910    0.8792    0.8415      0.9169  45  36   0.9370
+    news          Stacking   743    0.8937    0.8813    0.8429      0.9196  48  31   0.9492
+    news Weighted Stacking   743    0.8937    0.8813    0.8429      0.9196  48  31   0.9492
+
+ both_correct  corrected  introduced  both_wrong  net_corrected
+        10477        295         165         745            130

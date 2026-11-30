@@ -1,0 +1,9 @@
+{
+  "seeds": [
+    42,
+    2024,
+    3407
+  ],
+  "status": "complete",
+  "note": "Fixed split; three paired training repetitions; not independent datasets."
+}

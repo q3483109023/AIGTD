@@ -1,0 +1,34 @@
+{
+  "seed": 2024,
+  "fold_hashes": {
+    "data/oof_folds/manifest.json": "bcbf023764dbc2ab33d12d873e1a2437b41208cfde00bdb7bc6660211cc00b2c",
+    "data/oof_folds/novel_validation.csv": "104ab47dba5b895dd11787a61fc851489af5d3c168a6cb3450a5cd1588a37a15",
+    "data/oof_folds/fold_0/train.csv": "55d49d4c9e99d8d236ab8d142271aea2b74d163e7c0ed55e617ab188139b9903",
+    "data/oof_folds/fold_0/validation.csv": "6a50312e6ae82763ab8c5afb75cea141e39a1ea196af8f35c12c02dfdd158499",
+    "data/oof_folds/fold_1/train.csv": "23ed5256d16f14afb44390be5a9f69667d9fc2abdee1fa6f094011f10ca3e69d",
+    "data/oof_folds/fold_1/validation.csv": "95e8cd64eed59a97a51c8f755387e802013b25061ae5249fe77127b864aab1c6",
+    "data/oof_folds/fold_2/train.csv": "ffb4fbbb2ebb8539b390c181ba7f4cf8c9d7ee7fdacc969f0489f89d2e3613d5",
+    "data/oof_folds/fold_2/validation.csv": "1a8a55d1b6665a4e8a3c47884903283021bd189327fafa679fe3bfe67c5a27a4",
+    "data/oof_folds/fold_3/train.csv": "e442d1ab39efafdd64f216795a9e276c9869603fa2a11fc875ee0cad9f9af65f",
+    "data/oof_folds/fold_3/validation.csv": "5d2a0de61b8576e1a8988fb7ce99c9361aa3ac8216199a41d4bedfd551d1db68",
+    "data/oof_folds/fold_4/train.csv": "dd94e258c75371470f7659c2dd25207c354991ed5e40358af289bffc771ad0e9",
+    "data/oof_folds/fold_4/validation.csv": "94c6a6271b17eeeb031d303db14b24bf78981746108b66742d626722d472366b"
+  },
+  "config_sha256": "4947a5ae2695446ee04920a50cc91a1e1a54edaee5bdcae78380132730c194da",
+  "epochs": 3,
+  "device": "cuda",
+  "code_sha256": {
+    "scripts/train_svm_oof.py": "95e640e1e2c427c218a10fc6e75d3b3374f1762dc34bebc2c5c91c008d2d96e3",
+    "scripts/train_roberta_oof.py": "20ee92c7b3aeb229f527e4564ca006562f11256640f59afeb3c111832e723d5f",
+    "scripts/train_oof_fusion.py": "013728b5e5b5ff908939c89d13b667f4ed72435e000c0bdfa4186592905ea718",
+    "scripts/final_fusion_experiments.py": "69b3f1c10612e5819b58ac475181add9eebf1fa0b1537f894ba45565de54c36c"
+  },
+  "stage_seconds": {
+    "svm": 133.9700557119213,
+    "roberta": 4167.551654695068,
+    "fusion": 67.17518483707681,
+    "report": 12.404492591042072
+  },
+  "git_commit": "0c190e4ee2420853f125b754195bfb123d5ce07c",
+  "note": "Seed k uses base seed + fold; split seed unchanged. Checkpoints and raw predictions local."
+}
