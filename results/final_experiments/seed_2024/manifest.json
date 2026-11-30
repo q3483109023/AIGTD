@@ -1,0 +1,37 @@
+{
+  "git_commit": "0c190e4ee2420853f125b754195bfb123d5ce07c",
+  "inputs": {
+    "oof": {
+      "path": "outputs/final_multiseed/seed_2024/fusion/oof_meta_predictions.csv",
+      "sha256": "1338963471540a970ed8daa94994721bb57b168e0adf89a3f4cc3fa14ea5e473"
+    },
+    "novel": {
+      "path": "outputs/final_multiseed/seed_2024/fusion/novel_fusion_predictions.csv",
+      "sha256": "98d22ce7f865c40ac557830026e43d6bda108f2401541b253f82d70aa0dc55af"
+    },
+    "config": {
+      "path": "outputs/final_multiseed/seed_2024/fusion/fusion_config.json",
+      "sha256": "0dec1a67be08700699a87b57670324596a06ad93df2f6c196ac2b932ff65f6b2"
+    },
+    "normalization": {
+      "path": "outputs/final_multiseed/seed_2024/fusion/score_normalization.json",
+      "sha256": "2845da29acc21a76cd6b2165b87eb39d81c8feb2cd16e9d655efa954917eca01"
+    }
+  },
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "sklearn": "1.9.1",
+  "matplotlib": "3.11.2",
+  "training_seed": 2024,
+  "n_splits": 5,
+  "oof_n": 52864,
+  "novel_n": 11682,
+  "bootstrap_reps": 2000,
+  "elapsed_seconds": 10.241623876150697,
+  "threshold_selection": "training-side OOF only; cached original thresholds for original methods",
+  "ranking_scores": "SVM and RoBERTa fold-specific z; Veto min(z) legacy ranking proxy",
+  "weighting": "inverse normalized text frequency within purged meta-training subset, mean weight 1",
+  "limitations": "Novel is development validation; OOF threshold-selection diagnostics are not independent. Base OOF features can share training data across folds; meta cross-fitting is not nested end-to-end CV. Cross-source duplicate dependence may remain.",
+  "status": "complete"
+}
