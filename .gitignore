@@ -77,3 +77,9 @@ results/e2_selective_context/
 
 # Novel fixed-veto validation is aggregate-only and remains local exploratory work.
 results/e2_novel_fixed_rule/
+
+# Final fusion experiments: keep row-level IDs, raw text and bundles local.
+results/final_experiments/**/oof_predictions.csv
+results/final_experiments/**/novel_predictions.csv
+results/final_experiments/**/case_examples.csv
+results/final_experiments/**/fusion_models.joblib
