@@ -1,0 +1,7 @@
+protocol,model,macro_f1,human_fp,machine_fn
+Five-fold mean,Sentence,0.885089,1098,129
+Five-fold mean,Context,0.906406,935,70
+Five-fold mean,E2,0.912574,851,93
+Source-fold matched,Sentence,0.877963,1156,144
+Source-fold matched,Context,0.895837,1027,87
+Source-fold matched,E2,0.905625,907,110
