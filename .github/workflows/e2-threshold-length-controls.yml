@@ -1,0 +1,20 @@
+name: E2 threshold and length controls
+on:
+  push:
+    branches: [experiment/e2-threshold-length-controls]
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas scikit-learn scipy joblib pyyaml
+      - run: python -m scripts.e2_threshold_length_controls
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2-threshold-length-controls
+          path: results/e2_threshold_length_controls/
