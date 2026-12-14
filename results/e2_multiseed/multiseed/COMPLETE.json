@@ -1,0 +1,9 @@
+{
+  "seeds": [
+    42,
+    2024,
+    3407
+  ],
+  "status": "complete",
+  "note": "Fixed splits; sample SD (ddof=1) across training seeds, not folds or bootstrap. Novel is development data."
+}
