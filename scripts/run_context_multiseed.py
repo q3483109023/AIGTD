@@ -7,6 +7,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -33,7 +34,8 @@ RESULTS = Path("results/e2_multiseed")
 MODELS = {"sentence_matched": "text", "context": "context_text"}
 CODE = ("train_context_oof.py", "prepare_context_oof_folds.py",
         "experiment_e2_selective_context.py", "validate_e2_fixed_rule_novel.py",
-        "e2_threshold_length_controls.py", "train_oof_fusion.py", "run_context_multiseed.py")
+        "e2_threshold_length_controls.py", "train_oof_fusion.py",
+        "audit_context_oof_independently.py", "run_context_multiseed.py")
 
 
 def digest(path):
@@ -158,6 +160,19 @@ def verify_inputs():
               "training_window_components_disjoint_from_outer_validation_windows",
               "training_window_components_disjoint_from_novel_validation_windows"):
         require(checks.get(k) is True, f"Missing manifest check: {k}")
+    # Independently reconstruct the full strict purge, not just validation rows.
+    # The temporary audit output is private and avoids races between GPU workers.
+    WORK.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="audit_", dir=WORK) as audit_dir:
+        subprocess.run([sys.executable, "-m", "scripts.audit_context_oof_independently",
+                        "--folds-dir", str(FOLDS), "--output-dir", audit_dir],
+                       check=True, stdout=subprocess.DEVNULL)
+        audit = json.loads((Path(audit_dir) / "context_oof_independent_integrity_report.json").read_text())
+        require(audit["overall_pass"] and audit["novel_count_matches_handover"],
+                "Independent strict-window audit failed")
+        require([r["actual_train_rows"] for r in audit["fold_reports"]] ==
+                [32516, 32350, 32384, 32784, 32345],
+                "Prepared training counts differ from the archived independent audit")
     base_oof = read(pred_paths(BASE, "context")[0])
     base_novel = read(pred_paths(BASE, "context")[1])
     all_val = []
